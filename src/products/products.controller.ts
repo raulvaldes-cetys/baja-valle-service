@@ -7,6 +7,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
+import { Audit } from '../audit/audit.decorator';
 import { Public, Roles } from '../auth/auth.decorators';
 import { Role } from '../generated/prisma/enums';
 import { ParseBigIntIdPipe } from '../common/pipes/parse-id.pipe';
@@ -31,12 +32,14 @@ export class ProductsController {
   }
 
   @Roles(Role.ADMIN)
+  @Audit('product.create')
   @Post()
   create(@Body() dto: CreateProductDto) {
     return this.productsService.create(dto);
   }
 
   @Roles(Role.ADMIN)
+  @Audit('product.update')
   @Put(':id')
   update(
     @Param('id', ParseBigIntIdPipe) id: bigint,
@@ -46,6 +49,7 @@ export class ProductsController {
   }
 
   @Roles(Role.ADMIN)
+  @Audit('product.delete')
   @Delete(':id')
   remove(@Param('id', ParseBigIntIdPipe) id: bigint) {
     return this.productsService.remove(id);

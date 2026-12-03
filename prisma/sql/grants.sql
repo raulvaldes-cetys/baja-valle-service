@@ -6,6 +6,10 @@ BEGIN
   IF to_regclass('public._prisma_migrations') IS NOT NULL THEN
     REVOKE ALL ON TABLE public._prisma_migrations FROM baja_valle_app;
   END IF;
+  -- La bitácora es de solo agregar: la aplicación no puede editarla ni borrarla
+  IF to_regclass('public.audit_logs') IS NOT NULL THEN
+    REVOKE UPDATE, DELETE, TRUNCATE ON TABLE public.audit_logs FROM baja_valle_app;
+  END IF;
 END
 $$;
 

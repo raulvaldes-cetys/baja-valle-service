@@ -73,3 +73,19 @@ model Session {
   @@index([familyId])
   @@map("sessions")
 }
+
+// Solo INSERT y SELECT para el rol de la aplicación (prisma/sql/grants.sql)
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  actorId    String?  @db.Uuid
+  action     String   @db.VarChar(64)
+  resource   String   @db.VarChar(64)
+  resourceId String?  @db.VarChar(64)
+  ip         String?  @db.VarChar(64)
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+  @@map("audit_logs")
+}
