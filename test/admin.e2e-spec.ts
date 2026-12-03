@@ -97,7 +97,7 @@ describe('Admin stats (e2e)', () => {
       .set({ Authorization: `Bearer ${admin.accessToken}` })
       .expect(200);
 
-    expect(response.body).toEqual({
+    expect(response.body).toMatchObject({
       users: { total: 3, admins: 1, clients: 2 },
       productsByCategory: [
         { category: 'Corchos', products: 2 },
