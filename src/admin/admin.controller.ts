@@ -14,6 +14,8 @@ import type { AuthUser } from '../auth/auth.types';
 import { Role } from '../generated/prisma/enums';
 import { AdminService } from './admin.service';
 import { PaginationDto } from './dto/pagination.dto';
+import { QuotesQueryDto } from './dto/quotes-query.dto';
+import { UpdateQuoteStatusDto } from './dto/update-quote-status.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
 
 @Roles(Role.ADMIN)
@@ -28,7 +30,7 @@ export class AdminController {
 
   @Audit('quote.list')
   @Get('quotes')
-  listQuotes(@Query() query: PaginationDto) {
+  listQuotes(@Query() query: QuotesQueryDto) {
     return this.adminService.listQuotes(query);
   }
 
@@ -36,6 +38,17 @@ export class AdminController {
   @Get('quotes/:id')
   getQuote(@Param('id', ParseUUIDPipe) id: string) {
     return this.adminService.getQuote(id);
+  }
+
+  // Se audita en el servicio para guardar el estado anterior y el nuevo
+  @Patch('quotes/:id/status')
+  updateQuoteStatus(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateQuoteStatusDto,
+    @Ip() ip: string,
+  ) {
+    return this.adminService.updateQuoteStatus(user.id, id, dto.status, ip);
   }
 
   @Audit('contact_request.list')
