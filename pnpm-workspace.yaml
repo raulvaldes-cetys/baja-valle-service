@@ -15,6 +15,9 @@ allowBuilds:
 overrides:
   # Dependencia no usada del CLI de Prisma
   mysql2: '^3.22.0'
+  # Dependencias del CLI de Prisma con vulnerabilidades corregidas en la misma versión mayor
+  effect: '^3.22.1'
+  cross-spawn: '^7.1.0'
 
 auditConfig:
   ignoreGhsas:
