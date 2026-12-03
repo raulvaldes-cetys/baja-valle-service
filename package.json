@@ -32,11 +32,11 @@
     "crypto:reencrypt": "nest build && node dist/scripts/reencrypt.js"
   },
   "dependencies": {
-    "@nestjs/common": "^11.2.10",
+    "@nestjs/common": "^11.2.12",
     "@nestjs/config": "^4.0.4",
-    "@nestjs/core": "^11.2.10",
+    "@nestjs/core": "^11.2.12",
     "@nestjs/jwt": "^11.0.2",
-    "@nestjs/platform-express": "^11.2.10",
+    "@nestjs/platform-express": "^11.2.12",
     "@nestjs/swagger": "^11.4.8",
     "@nestjs/throttler": "^6.8.0",
     "@prisma/adapter-pg": "^7.10.1",
@@ -47,7 +47,7 @@
     "dotenv": "^17.4.2",
     "exceljs": "^4.4.0",
     "helmet": "^8.3.0",
-    "nodemailer": "^10.6.0",
+    "nodemailer": "^10.6.2",
     "pg": "^8.23.1",
     "prisma": "^7.10.1",
     "reflect-metadata": "^0.2.2",
@@ -59,16 +59,16 @@
     "@eslint/js": "^9.39.5",
     "@nestjs/cli": "^11.0.24",
     "@nestjs/schematics": "^11.1.0",
-    "@nestjs/testing": "^11.2.10",
+    "@nestjs/testing": "^11.2.12",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.22",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@types/nodemailer": "^8.0.2",
     "@types/supertest": "^7.2.1",
     "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^16.5.0",
     "husky": "^9.1.7",
@@ -81,7 +81,7 @@
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.72.2"
+    "typescript-eslint": "^8.74.0"
   },
   "jest": {
     "moduleFileExtensions": [
