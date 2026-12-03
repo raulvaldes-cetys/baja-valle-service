@@ -36,9 +36,11 @@ export class MailService {
     }
   }
 
-  async sendCart(dto: CartMailDto): Promise<void> {
+  async sendCart(
+    dto: CartMailDto,
+    folio = `COT-${Date.now().toString(36).toUpperCase()}`,
+  ): Promise<void> {
     try {
-      const folio = `COT-${Date.now().toString(36).toUpperCase()}`;
       const workbook = await this.buildCartWorkbook(dto, folio);
 
       await this.transporter.sendMail({
