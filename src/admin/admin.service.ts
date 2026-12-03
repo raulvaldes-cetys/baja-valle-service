@@ -12,6 +12,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { QUOTE_FIELD } from '../quotes/quote-fields';
 import { UserProfile, UsersService } from '../users/users.service';
 import { Page, PaginationDto } from './dto/pagination.dto';
+import { QuotesQueryDto } from './dto/quotes-query.dto';
 
 const WEEKS = 8;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -111,14 +112,16 @@ export class AdminService {
     };
   }
 
-  async listQuotes(query: PaginationDto) {
+  async listQuotes(query: QuotesQueryDto) {
+    const where = query.status ? { status: query.status } : {};
     const [rows, total] = await Promise.all([
       this.prisma.quote.findMany({
+        where,
         orderBy: { createdAt: 'desc' },
         ...paging(query),
         include: { _count: { select: { items: true } } },
       }),
-      this.prisma.quote.count(),
+      this.prisma.quote.count({ where }),
     ]);
     return this.page(
       query,
@@ -160,6 +163,31 @@ export class AdminService {
         total: money(item.unitPrice) * item.quantity,
       })),
     };
+  }
+
+  async updateQuoteStatus(
+    actorId: string,
+    id: string,
+    status: QuoteStatus,
+    ip: string | null,
+  ) {
+    const current = await this.prisma.quote.findUnique({
+      where: { id },
+      select: { status: true },
+    });
+    if (!current) {
+      throw new NotFoundException('Cotización no encontrada');
+    }
+    await this.prisma.quote.update({ where: { id }, data: { status } });
+    await this.audit.record({
+      actorId,
+      action: 'quote.status.update',
+      resource: 'quote',
+      resourceId: id,
+      ip,
+      metadata: { from: current.status, to: status },
+    });
+    return { id, status };
   }
 
   async listContactRequests(query: PaginationDto) {

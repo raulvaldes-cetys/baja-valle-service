@@ -203,6 +203,43 @@ describe('Admin records and roles (e2e)', () => {
       .expect(404);
   });
 
+  it('filters quotes by status and updates the status with an audit entry', async () => {
+    const quote = await prisma.quote.findFirstOrThrow();
+
+    await http()
+      .patch(`/admin/quotes/${quote.id}/status`)
+      .set(as(client))
+      .send({ status: 'ACCEPTED' })
+      .expect(403);
+    await http()
+      .patch(`/admin/quotes/${quote.id}/status`)
+      .set(as(admin))
+      .send({ status: 'WON' })
+      .expect(400);
+    await http()
+      .patch(`/admin/quotes/${quote.id}/status`)
+      .set(as(admin))
+      .send({ status: 'ACCEPTED' })
+      .expect(200);
+
+    const accepted = await http()
+      .get('/admin/quotes?status=ACCEPTED')
+      .set(as(admin))
+      .expect(200);
+    expect(accepted.body).toMatchObject({
+      total: 1,
+      items: [{ id: quote.id, status: 'ACCEPTED' }],
+    });
+    await http().get('/admin/quotes?status=WON').set(as(admin)).expect(400);
+
+    const entries = await auditOf('quote.status.update');
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({
+      resourceId: quote.id,
+      metadata: { from: 'PENDING', to: 'ACCEPTED' },
+    });
+  });
+
   it('decrypts contact requests and users for the admin', async () => {
     const contacts = await http()
       .get('/admin/contact-requests')
