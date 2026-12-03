@@ -10,6 +10,7 @@ import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { RolesGuard } from './auth/roles.guard';
 import { CategoryModule } from './category/category.module';
+import { ContactRequestsModule } from './contact-requests/contact-requests.module';
 import { CryptoModule } from './common/crypto/crypto.module';
 import { AppThrottlerGuard } from './common/rate-limit/app-throttler.guard';
 import { buildThrottlers } from './common/rate-limit/rate-limit.policies';
@@ -17,6 +18,7 @@ import { Env, validateEnv } from './config/env';
 import { MailModule } from './mail/mail.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProductsModule } from './products/products.module';
+import { QuotesModule } from './quotes/quotes.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -50,6 +52,8 @@ import { UsersModule } from './users/users.module';
     ProductsModule,
     CategoryModule,
     MailModule,
+    QuotesModule,
+    ContactRequestsModule,
     UsersModule,
     AuthModule,
     AdminModule,

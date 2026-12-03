@@ -21,7 +21,8 @@ model Product {
   price          Decimal  @db.Decimal(12, 2)
   imageUrl       String?
   categoryId     Int
-  category       Category @relation(fields: [categoryId], references: [id])
+  category       Category    @relation(fields: [categoryId], references: [id])
+  quoteItems     QuoteItem[]
 
   @@map("products")
 }
@@ -54,6 +55,8 @@ model User {
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
   sessions            Session[]
+  quotes              Quote[]
+  contactRequests     ContactRequest[]
 
   @@map("users")
 }
@@ -88,4 +91,62 @@ model AuditLog {
   @@index([createdAt])
   @@index([actorId])
   @@map("audit_logs")
+}
+
+enum QuoteStatus {
+  PENDING
+  SENT
+  ACCEPTED
+  REJECTED
+}
+
+// Datos personales cifrados con EncryptionService; montos y estados en claro para agregarlos
+model Quote {
+  id           String      @id @default(uuid()) @db.Uuid
+  folio        String      @unique @db.VarChar(32)
+  userId       String?     @db.Uuid
+  user         User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status       QuoteStatus @default(PENDING)
+  firstNameEnc String
+  lastNameEnc  String
+  emailEnc     String
+  companyEnc   String?
+  locationEnc  String
+  subtotal     Decimal     @db.Decimal(14, 2)
+  createdAt    DateTime    @default(now())
+  items        QuoteItem[]
+
+  @@index([createdAt])
+  @@index([userId])
+  @@map("quotes")
+}
+
+// productName y unitPrice se copian del catálogo al crear la cotización
+model QuoteItem {
+  id          BigInt   @id @default(autoincrement())
+  quoteId     String   @db.Uuid
+  quote       Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  productId   BigInt?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName String
+  quantity    Int
+  unitPrice   Decimal  @db.Decimal(12, 2)
+
+  @@index([quoteId])
+  @@map("quote_items")
+}
+
+model ContactRequest {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String?  @db.Uuid
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  firstNameEnc String
+  lastNameEnc  String
+  emailEnc     String
+  messageEnc   String
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
+  @@map("contact_requests")
 }
