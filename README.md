@@ -41,6 +41,7 @@ Si falta una variable de entorno o tiene un formato inválido, la API no arranca
 | `pnpm crypto:keys` | Genera llaves nuevas de cifrado, índice ciego y JWT |
 | `pnpm crypto:reencrypt` | Re-cifra los datos personales con la versión más alta de `ENCRYPTION_KEYS` |
 | `pnpm db:seed-admin` | Crea el primer admin (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`) o promueve a ADMIN un usuario existente |
+| `pnpm db:seed-demo` | Carga clientes, cotizaciones y solicitudes de contacto de demostración (`SEED_DEMO_CONFIRM=si`); solo corre una vez por base de datos |
 | `pnpm lint:check` / `pnpm typecheck` | Verificaciones sin modificar archivos (las mismas del CI) |
 | `pnpm test` / `pnpm test:e2e` | Pruebas unitarias / end-to-end |
 | `pnpm db:test:create` / `pnpm db:test:prepare` | Crea (una vez) y migra la BD `baja_valle_test`, que usan los e2e de auth |
