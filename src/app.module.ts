@@ -5,6 +5,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { AdminModule } from './admin/admin.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuditModule } from './audit/audit.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { RolesGuard } from './auth/roles.guard';
@@ -45,6 +46,7 @@ import { UsersModule } from './users/users.module';
     }),
     CryptoModule,
     PrismaModule,
+    AuditModule,
     ProductsModule,
     CategoryModule,
     MailModule,

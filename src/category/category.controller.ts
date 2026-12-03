@@ -7,6 +7,7 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
+import { Audit } from '../audit/audit.decorator';
 import { Public, Roles } from '../auth/auth.decorators';
 import { Role } from '../generated/prisma/enums';
 import { ParseIntIdPipe } from '../common/pipes/parse-id.pipe';
@@ -31,12 +32,14 @@ export class CategoryController {
   }
 
   @Roles(Role.ADMIN)
+  @Audit('category.create')
   @Post()
   create(@Body() dto: CreateCategoryDto) {
     return this.categoryService.create(dto);
   }
 
   @Roles(Role.ADMIN)
+  @Audit('category.update')
   @Put(':id')
   update(
     @Param('id', ParseIntIdPipe) id: number,
@@ -46,6 +49,7 @@ export class CategoryController {
   }
 
   @Roles(Role.ADMIN)
+  @Audit('category.delete')
   @Delete(':id')
   remove(@Param('id', ParseIntIdPipe) id: number) {
     return this.categoryService.remove(id);
